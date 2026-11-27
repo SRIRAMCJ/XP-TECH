@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #FDF6EC;
+  --bg-surface: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --border-subtle: #F4E7D7;
+  --text-heading: #2B1A4A;
+  --text-body: #4A5568;
+  --text-muted: #718096;
+}
+
+.dark {
+  --bg-primary: #1A0F2E;
+  --bg-surface: #23153C;
+  --bg-card: rgba(35, 21, 60, 0.85);
+  --border-subtle: #3E2468;
+  --text-heading: #FAF3E8;
+  --text-body: #D1C4E9;
+  --text-muted: #9F8EBF;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-body);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--text-heading);
+  letter-spacing: -0.02em;
+}
+
+/* Custom Gradient Utilities */
+.xp-gradient-text {
+  background: linear-gradient(135deg, #FF6B35 0%, #EC1E79 50%, #5B2A86 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.xp-gradient-bg {
+  background: linear-gradient(135deg, #FF6B35 0%, #EC1E79 50%, #5B2A86 100%);
+}
+
+.xp-gradient-border {
+  border-image: linear-gradient(135deg, #FF6B35 0%, #EC1E79 50%, #5B2A86 100%) 1;
+}
+
+.xp-glow-btn {
+  background: linear-gradient(135deg, #FF6B35 0%, #EC1E79 100%);
+  transition: all 0.25s ease;
+}
+
+.xp-glow-btn:hover {
+  box-shadow: 0 0 25px rgba(236, 30, 121, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Background blob decorations */
+.blob-shape {
+  position: absolute;
+  filter: blur(80px);
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+/* Dot grid overlay pattern */
+.dot-grid {
+  background-image: radial-gradient(rgba(91, 42, 134, 0.12) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+.dark .dot-grid {
+  background-image: radial-gradient(rgba(236, 30, 121, 0.15) 1.5px, transparent 1.5px);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: #EC1E79;
+  border-radius: 4px;
+}
