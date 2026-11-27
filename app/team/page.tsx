@@ -144,29 +144,25 @@ export default function TeamPage() {
                 ))}
               </div>
 
-              {/* Social Channels - Top-level clickable buttons with clear labels */}
-              <div className="flex items-center gap-3 pt-4 border-t border-[#F4E7D7] dark:border-[#3E2468] w-full justify-center relative z-30">
+              {/* Social Channels */}
+              <div className="flex items-center gap-3 pt-4 border-t border-[#F4E7D7] dark:border-[#3E2468] w-full justify-center">
                 <a
                   href={founder.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-[#0A66C2] dark:text-[#60A5FA] bg-[#0A66C2]/10 hover:bg-[#0A66C2]/20 border border-[#0A66C2]/20 hover:scale-105 active:scale-95 transition-all cursor-pointer shadow-sm"
-                  aria-label={`${founder.name} LinkedIn Profile`}
-                  title={`${founder.name} on LinkedIn`}
+                  className="p-2.5 rounded-xl text-[#5B2A86] dark:text-[#D1C4E9] hover:text-[#EC1E79] hover:bg-black/5 dark:hover:bg-white/5 transition-all"
+                  aria-label={`${founder.name} LinkedIn`}
                 >
-                  <Linkedin className="w-4 h-4" />
-                  <span>LinkedIn</span>
+                  <Linkedin className="w-5 h-5" />
                 </a>
                 <a
                   href={founder.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-[#EC1E79] dark:text-[#FFA07A] bg-[#EC1E79]/10 hover:bg-[#EC1E79]/20 border border-[#EC1E79]/20 hover:scale-105 active:scale-95 transition-all cursor-pointer shadow-sm"
-                  aria-label={`${founder.name} Instagram Profile`}
-                  title={`${founder.name} on Instagram`}
+                  className="p-2.5 rounded-xl text-[#EC1E79] dark:text-[#FFA07A] hover:bg-black/5 dark:hover:bg-white/5 transition-all"
+                  aria-label={`${founder.name} Instagram`}
                 >
-                  <Instagram className="w-4 h-4" />
-                  <span>Instagram</span>
+                  <Instagram className="w-5 h-5" />
                 </a>
               </div>
             </Card>
@@ -215,10 +211,10 @@ export default function TeamPage() {
             <span className="text-xs font-bold uppercase tracking-widest text-[#FFA07A]">
               Want to Lead with Us?
             </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold !text-white text-white drop-shadow-sm">
+            <h3 className="text-2xl sm:text-3xl font-extrabold">
               Join the XP-Tech Organizing Core
             </h3>
-            <p className="text-sm !text-purple-100 text-purple-100 max-w-xl">
+            <p className="text-sm text-purple-200/90 max-w-xl">
               We are expanding working groups in AI, open-source maintainership, campus outreach, and content design. Gain real leadership experience.
             </p>
           </div>
