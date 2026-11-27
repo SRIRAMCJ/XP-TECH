@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { z } from 'zod';
 import { xpDataStore } from '@/lib/data';
 import { rateLimiter, getClientIp } from '@/lib/rate-limiter';
 import { JoinCommunitySchema } from '@/lib/validators';
@@ -20,6 +21,20 @@ export async function POST(req: Request) {
 
     if (!validateHoneypot(rawBody._honeypot)) {
       return NextResponse.json({ error: 'Automated request rejected' }, { status: 400 });
+    }
+
+    // Auto-normalize URLs if user forgot http(s)://
+    if (rawBody.linkedinUrl && typeof rawBody.linkedinUrl === 'string' && rawBody.linkedinUrl.trim()) {
+      const trimmed = rawBody.linkedinUrl.trim();
+      if (!trimmed.startsWith('http://') && !trimmed.startsWith('https://')) {
+        rawBody.linkedinUrl = 'https://' + trimmed;
+      }
+    }
+    if (rawBody.githubUrl && typeof rawBody.githubUrl === 'string' && rawBody.githubUrl.trim()) {
+      const trimmed = rawBody.githubUrl.trim();
+      if (!trimmed.startsWith('http://') && !trimmed.startsWith('https://')) {
+        rawBody.githubUrl = 'https://' + trimmed;
+      }
     }
 
     const cleanBody = sanitizeObject(rawBody);
@@ -72,6 +87,11 @@ export async function POST(req: Request) {
       { status: 201 }
     );
   } catch (err: unknown) {
+    if (err instanceof z.ZodError) {
+      const firstIssue = err.errors[0];
+      const cleanMsg = firstIssue?.message || 'Please check your form entries.';
+      return NextResponse.json({ error: cleanMsg }, { status: 400 });
+    }
     const message = err instanceof Error ? err.message : 'Invalid onboarding data';
     return NextResponse.json({ error: message }, { status: 400 });
   }

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { z } from 'zod';
 import { xpDataStore } from '@/lib/data';
 import { rateLimiter, getClientIp } from '@/lib/rate-limiter';
 import { ContactFormSchema } from '@/lib/validators';
@@ -53,6 +54,11 @@ export async function POST(req: Request) {
       { status: 201 }
     );
   } catch (err: unknown) {
+    if (err instanceof z.ZodError) {
+      const firstIssue = err.errors[0];
+      const cleanMsg = firstIssue?.message || 'Please check your form entries.';
+      return NextResponse.json({ error: cleanMsg }, { status: 400 });
+    }
     const message = err instanceof Error ? err.message : 'Invalid contact submission';
     return NextResponse.json({ error: message }, { status: 400 });
   }

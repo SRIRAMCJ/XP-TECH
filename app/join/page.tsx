@@ -91,6 +91,9 @@ export default function JoinPage() {
       }
 
       setSuccess(data.message);
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'An error occurred';
       setError(msg);
@@ -368,7 +371,14 @@ export default function JoinPage() {
               </div>
 
               {/* Submit CTA */}
-              <div className="pt-4">
+              <div className="pt-4 space-y-4">
+                {error && (
+                  <div className="flex items-center gap-2 p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs sm:text-sm text-rose-600 dark:text-rose-400 animate-pulse">
+                    <AlertCircle className="w-5 h-5 shrink-0" />
+                    <span>{error}</span>
+                  </div>
+                )}
+
                 <GradientButton
                   type="submit"
                   disabled={loading}
