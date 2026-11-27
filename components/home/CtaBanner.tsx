@@ -17,7 +17,7 @@ export function CtaBanner() {
               Welcome To The Future Of Tech Community
             </span>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight !text-white text-white drop-shadow-sm">
               Ready to Connect, Build & Grow With Us?
             </h2>
 

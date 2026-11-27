@@ -153,8 +153,8 @@ export const FOUNDERS_DATA = [
     avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
     bio: 'Co-founder of XperienceTechCommunity, driving the community’s vision of connecting students, founders, and professionals through meaningful events and collaboration. Passionate about human-centric design, creative storytelling, and building vibrant spaces where ideas thrive.',
     skills: ['Product Design', 'Community Architecture', 'Creative Direction', 'Brand Strategy'],
-    linkedin: 'https://www.linkedin.com/in/xperiencetech-community/',
-    instagram: 'https://www.instagram.com/xperiencetechcommunity/',
+    linkedin: 'https://www.linkedin.com/in/febin-prince-005742316/',
+    instagram: 'https://www.instagram.com/febzdoesstuff/',
   },
   {
     name: 'Sriram V',
@@ -163,8 +163,8 @@ export const FOUNDERS_DATA = [
     avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
     bio: 'Co-founder of XperienceTechCommunity, an AI/ML engineer focused on building the systems, content, and technology that power the community’s growth. Committed to demystifying applied AI, shipping resilient platforms, and empowering builders to turn research into impact.',
     skills: ['Applied AI & LLMs', 'Full-Stack Architecture', 'System Scalability', 'Developer Ecosystems'],
-    linkedin: 'https://www.linkedin.com/in/xperiencetech-community/',
-    instagram: 'https://www.instagram.com/xperiencetechcommunity/',
+    linkedin: 'https://www.linkedin.com/in/sri-ram-v15/',
+    instagram: 'https://www.instagram.com/sri_rxm/',
   },
 ];
 
