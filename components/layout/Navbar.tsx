@@ -72,15 +72,6 @@ export function Navbar() {
 
           {/* Action CTAs */}
           <div className="hidden md:flex items-center gap-3">
-            {/* Admin Portal Link */}
-            <Link
-              href="/admin"
-              className="p-2.5 rounded-xl border border-transparent hover:border-[#5B2A86]/20 text-[#5B2A86] dark:text-[#D1C4E9] hover:bg-black/5 dark:hover:bg-white/5 transition-all"
-              title="Admin Command Center"
-            >
-              <Shield className="w-4 h-4" />
-            </Link>
-
             {/* Theme Toggle Button */}
             <button
               onClick={toggleTheme}
@@ -145,13 +136,6 @@ export function Navbar() {
             );
           })}
           <div className="pt-3 flex flex-col gap-2">
-            <Link
-              href="/admin"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 py-2.5 rounded-xl border border-[#5B2A86]/20 text-[#5B2A86] dark:text-[#D1C4E9] font-medium text-sm"
-            >
-              <Shield className="w-4 h-4" /> Admin Console
-            </Link>
             <Link href="/join" onClick={() => setMobileMenuOpen(false)}>
               <GradientButton className="w-full py-3">
                 <Sparkles className="w-4 h-4" />

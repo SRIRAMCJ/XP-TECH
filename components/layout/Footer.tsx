@@ -129,11 +129,6 @@ export function Footer() {
                   Contact Support
                 </Link>
               </li>
-              <li>
-                <Link href="/admin" className="hover:text-[#EC1E79] transition-colors flex items-center gap-1">
-                  Admin Console <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
-              </li>
             </ul>
           </div>
 

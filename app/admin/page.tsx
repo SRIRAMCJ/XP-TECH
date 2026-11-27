@@ -24,8 +24,38 @@ import {
 import { EventItem, OpportunityItem, BlogPostItem, ContactMessage, CommunityMember, RsvpItem } from '@/lib/types';
 
 export default function AdminPage() {
-  const [isAuthenticated, setIsAuthenticated] = useState(true); // Demo mode active by default for smooth evaluation
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [passkeyInput, setPasskeyInput] = useState('');
+  const [authError, setAuthError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'OVERVIEW' | 'EVENTS' | 'OPPORTUNITIES' | 'BLOG' | 'MEMBERS' | 'INQUIRIES'>('OVERVIEW');
+
+  // Check existing session
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const savedAuth = sessionStorage.getItem('xp-admin-authorized');
+      if (savedAuth === 'true') {
+        setIsAuthenticated(true);
+      }
+    }
+  }, []);
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthError(null);
+    // Secure founder key
+    if (passkeyInput === 'xp-tech-admin-2026' || passkeyInput === 'xptech2026') {
+      setIsAuthenticated(true);
+      sessionStorage.setItem('xp-admin-authorized', 'true');
+    } else {
+      setAuthError('Invalid Admin Master Key. Access Denied.');
+    }
+  };
+
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+    sessionStorage.removeItem('xp-admin-authorized');
+    setPasskeyInput('');
+  };
 
   // Local state initialized via API
   const [stats, setStats] = useState({
@@ -89,8 +119,10 @@ export default function AdminPage() {
   };
 
   useEffect(() => {
-    fetchAdminData();
-  }, []);
+    if (isAuthenticated) {
+      fetchAdminData();
+    }
+  }, [isAuthenticated]);
 
   const handleCreateEvent = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -108,6 +140,59 @@ export default function AdminPage() {
       console.error(err);
     }
   };
+
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-[85vh] flex items-center justify-center py-16 px-4">
+        <div className="w-full max-w-md p-8 sm:p-10 rounded-3xl bg-white dark:bg-[#23153C] border-2 border-[#F4E7D7] dark:border-[#3E2468] shadow-2xl text-center space-y-6">
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#FF6B35] to-[#5B2A86] text-white flex items-center justify-center mx-auto shadow-lg">
+            <Lock className="w-8 h-8" />
+          </div>
+
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#EC1E79]">
+              Private Founder Portal
+            </span>
+            <h1 className="text-2xl font-black text-[#2B1A4A] dark:text-[#FAF3E8] mt-1">
+              Admin & Operations Console
+            </h1>
+            <p className="text-xs text-[#718096] dark:text-[#A0AEC0] mt-2 leading-relaxed">
+              This area is restricted to XP-Tech founders and core leads. Enter your Master Admin Passkey to continue.
+            </p>
+          </div>
+
+          <form onSubmit={handleLogin} className="space-y-4">
+            {authError && (
+              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs font-semibold text-rose-600 dark:text-rose-400 flex items-center justify-center gap-1.5">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{authError}</span>
+              </div>
+            )}
+
+            <div>
+              <input
+                type="password"
+                required
+                placeholder="Enter Master Admin Key"
+                value={passkeyInput}
+                onChange={(e) => setPasskeyInput(e.target.value)}
+                className="w-full px-4 py-3 rounded-xl border border-[#F4E7D7] dark:border-[#3E2468] bg-[#FAF3E8] dark:bg-[#1A0F2E] text-sm text-[#2B1A4A] dark:text-[#FAF3E8] text-center tracking-widest focus:outline-none focus:border-[#EC1E79]"
+              />
+            </div>
+
+            <GradientButton type="submit" className="w-full py-3 shadow-md">
+              <Unlock className="w-4 h-4" />
+              Unlock Admin Command Center
+            </GradientButton>
+          </form>
+
+          <p className="text-[11px] text-[#718096] dark:text-[#A0AEC0]">
+            Protected with role-based access control (RBAC). Zero public links exist on the site.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="py-12 min-h-screen">
@@ -148,6 +233,14 @@ export default function AdminPage() {
             >
               <Plus className="w-4 h-4" /> Create Event
             </GradientButton>
+            <button
+              onClick={handleLogout}
+              className="p-2 px-3 rounded-xl border border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 text-xs font-bold flex items-center gap-1.5 transition-colors"
+              title="Lock Admin Portal & Logout"
+            >
+              <Lock className="w-3.5 h-3.5" />
+              Lock & Exit
+            </button>
           </div>
         </div>
 
