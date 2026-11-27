@@ -3,6 +3,7 @@ import { xpDataStore } from '@/lib/data';
 import { rateLimiter, getClientIp } from '@/lib/rate-limiter';
 import { ContactFormSchema } from '@/lib/validators';
 import { sanitizeObject, validateHoneypot, validateAdminAuth } from '@/lib/security';
+import { dispatchContactIntegration } from '@/lib/integrations';
 
 export async function POST(req: Request) {
   const ip = getClientIp(req);
@@ -35,8 +36,13 @@ export async function POST(req: Request) {
       message: parsed.message,
     });
 
-    // Enterprise notification dispatch log to xperttech.us@gmail.com
-    console.log(`[DISPATCH-TO: xperttech.us@gmail.com] From: ${parsed.name} <${parsed.email}> | Subject: "${parsed.subject}"`);
+    // Trigger Multi-Channel Integrations: Direct Email to xperttech.us@gmail.com + Google Sheet append
+    await dispatchContactIntegration({
+      name: parsed.name,
+      email: parsed.email,
+      subject: parsed.subject,
+      message: parsed.message,
+    });
 
     return NextResponse.json(
       {

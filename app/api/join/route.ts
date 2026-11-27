@@ -3,6 +3,7 @@ import { xpDataStore } from '@/lib/data';
 import { rateLimiter, getClientIp } from '@/lib/rate-limiter';
 import { JoinCommunitySchema } from '@/lib/validators';
 import { sanitizeObject, validateHoneypot, validateAdminAuth } from '@/lib/security';
+import { dispatchJoinIntegration } from '@/lib/integrations';
 
 export async function POST(req: Request) {
   const ip = getClientIp(req);
@@ -48,7 +49,19 @@ export async function POST(req: Request) {
       whyJoin: parsed.whyJoin,
     });
 
-    console.log(`[COMMUNITY-MEMBER-JOINED] ${parsed.fullName} (${parsed.roleInTech}) - ${parsed.email}. Welcome email triggered!`);
+    // Trigger Multi-Channel Integrations: Direct Email to xperttech.us@gmail.com + Google Sheet append
+    await dispatchJoinIntegration({
+      fullName: parsed.fullName,
+      email: parsed.email,
+      roleInTech: parsed.roleInTech,
+      currentRoleOrCollege: parsed.currentRoleOrCollege,
+      location: parsed.location,
+      interests: parsed.interests,
+      linkedinUrl: parsed.linkedinUrl,
+      githubUrl: parsed.githubUrl,
+      portfolioUrl: parsed.portfolioUrl,
+      whyJoin: parsed.whyJoin,
+    });
 
     return NextResponse.json(
       {
