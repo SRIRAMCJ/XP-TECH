@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { xpDataStore } from '@/lib/data';
 import { rateLimiter, getClientIp } from '@/lib/rate-limiter';
 import { BlogPostSchema } from '@/lib/validators';
-import { sanitizeObject } from '@/lib/security';
+import { sanitizeObject, validateAdminAuth } from '@/lib/security';
 
 export async function GET(req: Request) {
   const ip = getClientIp(req);
@@ -32,6 +32,13 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  if (!validateAdminAuth(req)) {
+    return NextResponse.json(
+      { error: 'Unauthorized. Only XP-Tech editors may publish articles.' },
+      { status: 401 }
+    );
+  }
+
   const ip = getClientIp(req);
   const rate = rateLimiter.check(`blog-post-${ip}`, 20);
   if (!rate.success) {

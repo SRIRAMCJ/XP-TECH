@@ -36,3 +36,21 @@ export function sanitizeObject<T>(obj: T): T {
 export function validateHoneypot(honeypotField?: string): boolean {
   return !honeypotField || honeypotField.length === 0;
 }
+
+// Enterprise Admin Authentication Validator
+export function validateAdminAuth(req: Request): boolean {
+  const customHeader = req.headers.get('x-admin-key');
+  const authHeader = req.headers.get('authorization');
+  const validKeys = ['xp-tech-admin-2026', 'xptech2026'];
+
+  if (customHeader && validKeys.includes(customHeader.trim())) {
+    return true;
+  }
+  if (authHeader) {
+    const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+    if (validKeys.includes(token)) {
+      return true;
+    }
+  }
+  return false;
+}

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { xpDataStore } from '@/lib/data';
 import { rateLimiter, getClientIp } from '@/lib/rate-limiter';
 import { ContactFormSchema } from '@/lib/validators';
-import { sanitizeObject, validateHoneypot } from '@/lib/security';
+import { sanitizeObject, validateHoneypot, validateAdminAuth } from '@/lib/security';
 
 export async function POST(req: Request) {
   const ip = getClientIp(req);
@@ -53,6 +53,12 @@ export async function POST(req: Request) {
 }
 
 export async function GET(req: Request) {
+  if (!validateAdminAuth(req)) {
+    return NextResponse.json(
+      { error: 'Unauthorized. Admin credentials required to view inquiries.' },
+      { status: 401 }
+    );
+  }
   const messages = xpDataStore.getContactMessages();
   return NextResponse.json({
     total: messages.length,

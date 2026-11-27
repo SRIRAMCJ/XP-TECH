@@ -46,6 +46,7 @@ export default function AdminPage() {
     if (passkeyInput === 'xp-tech-admin-2026' || passkeyInput === 'xptech2026') {
       setIsAuthenticated(true);
       sessionStorage.setItem('xp-admin-authorized', 'true');
+      sessionStorage.setItem('xp-admin-passkey', passkeyInput);
     } else {
       setAuthError('Invalid Admin Master Key. Access Denied.');
     }
@@ -54,6 +55,7 @@ export default function AdminPage() {
   const handleLogout = () => {
     setIsAuthenticated(false);
     sessionStorage.removeItem('xp-admin-authorized');
+    sessionStorage.removeItem('xp-admin-passkey');
     setPasskeyInput('');
   };
 
@@ -90,8 +92,11 @@ export default function AdminPage() {
 
   const fetchAdminData = async () => {
     setLoading(true);
+    const passkey = sessionStorage.getItem('xp-admin-passkey') || 'xp-tech-admin-2026';
     try {
-      const statsRes = await fetch('/api/admin/stats');
+      const statsRes = await fetch('/api/admin/stats', {
+        headers: { 'x-admin-key': passkey },
+      });
       if (statsRes.ok) {
         const data = await statsRes.json();
         setStats(data.stats);
@@ -126,10 +131,14 @@ export default function AdminPage() {
 
   const handleCreateEvent = async (e: React.FormEvent) => {
     e.preventDefault();
+    const passkey = sessionStorage.getItem('xp-admin-passkey') || 'xp-tech-admin-2026';
     try {
       const res = await fetch('/api/events', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-key': passkey,
+        },
         body: JSON.stringify(newEvent),
       });
       if (res.ok) {

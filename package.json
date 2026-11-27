@@ -10,7 +10,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "load-test": "node scripts/load-test.js",
-    "admin": "node scripts/admin-cli.js"
+    "admin": "node scripts/admin-cli.js",
+    "qc-audit": "node scripts/extreme-qc-audit.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

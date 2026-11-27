@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { xpDataStore } from '@/lib/data';
 import { rateLimiter, getClientIp } from '@/lib/rate-limiter';
 import { JoinCommunitySchema } from '@/lib/validators';
-import { sanitizeObject, validateHoneypot } from '@/lib/security';
+import { sanitizeObject, validateHoneypot, validateAdminAuth } from '@/lib/security';
 
 export async function POST(req: Request) {
   const ip = getClientIp(req);
@@ -65,6 +65,12 @@ export async function POST(req: Request) {
 }
 
 export async function GET(req: Request) {
+  if (!validateAdminAuth(req)) {
+    return NextResponse.json(
+      { error: 'Unauthorized. Admin credentials required to view member roster.' },
+      { status: 401 }
+    );
+  }
   const members = xpDataStore.getCommunityMembers();
   return NextResponse.json({
     total: members.length,

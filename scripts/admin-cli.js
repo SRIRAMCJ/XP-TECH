@@ -19,7 +19,13 @@ const command = process.argv[2] || 'stats';
 
 function fetchJson(path) {
   return new Promise((resolve, reject) => {
-    http.get(new URL(path, BASE_URL), (res) => {
+    const url = new URL(path, BASE_URL);
+    const options = {
+      headers: {
+        'x-admin-key': process.env.ADMIN_KEY || 'xp-tech-admin-2026',
+      },
+    };
+    http.get(url, options, (res) => {
       let data = '';
       res.on('data', (c) => (data += c));
       res.on('end', () => {
