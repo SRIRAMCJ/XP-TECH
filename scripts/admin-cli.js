@@ -97,6 +97,32 @@ async function run() {
           Location: e.location,
         }))
       );
+    } else if (command === 'opps') {
+      const data = await fetchJson('/api/opportunities');
+      console.log(`\n[OPPORTUNITIES BOARD LISTINGS] (Total: ${data.total})`);
+      console.table(
+        data.opportunities.map((o) => ({
+          ID: o.id,
+          Title: o.title,
+          Company: o.company,
+          Type: o.type,
+          Location: o.location,
+          Comp: o.compensation,
+        }))
+      );
+    } else if (command === 'blog') {
+      const data = await fetchJson('/api/blog');
+      console.log(`\n[BLOG & TECH ARTICLES] (Total: ${data.total})`);
+      console.table(
+        data.posts.map((p) => ({
+          ID: p.id,
+          Title: p.title.slice(0, 45) + '...',
+          Category: p.category,
+          Author: p.author.name,
+          Date: p.publishedDate,
+          ReadTime: p.readTime,
+        }))
+      );
     } else {
       console.log(`\nUnknown command: "${command}"`);
       console.log(`Available commands:`);
@@ -105,6 +131,8 @@ async function run() {
       console.log(`  node scripts/admin-cli.js inquiries  - View contact messages`);
       console.log(`  node scripts/admin-cli.js members    - View joined members`);
       console.log(`  node scripts/admin-cli.js events     - View official events`);
+      console.log(`  node scripts/admin-cli.js opps       - View opportunities`);
+      console.log(`  node scripts/admin-cli.js blog       - View blog posts`);
     }
   } catch (err) {
     console.error(`Error connecting to platform API at ${BASE_URL}:`, err.message);

@@ -75,6 +75,7 @@ export default function AdminPage() {
   const [inquiries, setInquiries] = useState<ContactMessage[]>([]);
   const [events, setEvents] = useState<EventItem[]>([]);
   const [opportunities, setOpportunities] = useState<OpportunityItem[]>([]);
+  const [blogPosts, setBlogPosts] = useState<BlogPostItem[]>([]);
   const [loading, setLoading] = useState(false);
 
   // New Event Modal State
@@ -115,6 +116,12 @@ export default function AdminPage() {
       if (oppsRes.ok) {
         const od = await oppsRes.json();
         setOpportunities(od.opportunities || []);
+      }
+
+      const blogRes = await fetch('/api/blog');
+      if (blogRes.ok) {
+        const bd = await blogRes.json();
+        setBlogPosts(bd.posts || []);
       }
     } catch (err) {
       console.error('Failed to load admin data', err);
@@ -259,6 +266,7 @@ export default function AdminPage() {
             { id: 'OVERVIEW', label: 'Overview Metrics', icon: Shield },
             { id: 'EVENTS', label: 'Manage Events', icon: Calendar },
             { id: 'OPPORTUNITIES', label: 'Opportunities Board', icon: Briefcase },
+            { id: 'BLOG', label: 'Tech Articles / Blog', icon: FileText },
             { id: 'MEMBERS', label: 'Community Registrations', icon: Users },
             { id: 'INQUIRIES', label: 'Contact Inquiries', icon: Mail },
           ].map((tab) => {
@@ -474,7 +482,7 @@ export default function AdminPage() {
         {activeTab === 'OPPORTUNITIES' && (
           <Card className="p-6 space-y-6">
             <h3 className="text-lg font-bold text-[#2B1A4A] dark:text-[#FAF3E8]">
-              Opportunities Board Listings
+              Opportunities Board Listings ({opportunities.length} Total)
             </h3>
             <div className="divide-y divide-[#F4E7D7] dark:divide-[#3E2468]">
               {opportunities.map((opp) => (
@@ -496,11 +504,62 @@ export default function AdminPage() {
           </Card>
         )}
 
+        {/* Tab: Blog & Articles */}
+        {activeTab === 'BLOG' && (
+          <Card className="p-6 space-y-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-lg font-bold text-[#2B1A4A] dark:text-[#FAF3E8]">
+                  Tech Articles & Publications ({blogPosts.length} Total)
+                </h3>
+                <p className="text-xs text-[#718096]">Published editorial content and community guides</p>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-[#F4E7D7] dark:border-[#3E2468] text-[#718096] uppercase">
+                    <th className="pb-3 font-bold">Article Title</th>
+                    <th className="pb-3 font-bold">Category</th>
+                    <th className="pb-3 font-bold">Author</th>
+                    <th className="pb-3 font-bold">Read Time</th>
+                    <th className="pb-3 font-bold">Published Date</th>
+                    <th className="pb-3 font-bold">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#F4E7D7] dark:divide-[#3E2468]">
+                  {blogPosts.map((post) => (
+                    <tr key={post.id} className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02]">
+                      <td className="py-3 font-bold text-[#2B1A4A] dark:text-[#FAF3E8] max-w-xs truncate">
+                        {post.title}
+                      </td>
+                      <td className="py-3">
+                        <Badge variant="purple" size="sm">
+                          {post.category}
+                        </Badge>
+                      </td>
+                      <td className="py-3 text-[#718096]">{post.author.name}</td>
+                      <td className="py-3 text-[#718096]">{post.readTime}</td>
+                      <td className="py-3 text-[#718096]">{post.publishedDate}</td>
+                      <td className="py-3">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-600">
+                          {post.isPublished ? 'PUBLISHED' : 'DRAFT'}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+        )}
+
         {/* Tab 4: Members */}
         {activeTab === 'MEMBERS' && (
           <Card className="p-6 space-y-6">
             <h3 className="text-lg font-bold text-[#2B1A4A] dark:text-[#FAF3E8]">
-              Community Members Directory
+              Community Members Directory ({members.length} Total)
             </h3>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
