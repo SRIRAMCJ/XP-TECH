@@ -151,16 +151,6 @@ export function Footer() {
             >
               xperttech.us@gmail.com
             </a>
-            <div className="pt-2">
-              <Link
-                href="/api/health"
-                target="_blank"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
-              >
-                <ShieldCheck className="w-3.5 h-3.5" />
-                System Health: 99.98% Uptime
-              </Link>
-            </div>
           </div>
         </div>
 
