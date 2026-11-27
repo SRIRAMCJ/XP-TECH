@@ -24,7 +24,7 @@ export function FoundersSection() {
               className="flex flex-col items-center text-center p-8 relative overflow-hidden group border-2 border-transparent hover:border-[#EC1E79]/30"
             >
               {/* Background subtle gradient glow on hover */}
-              <div className="absolute inset-0 bg-gradient-to-br from-[#FF6B35]/5 via-[#EC1E79]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              <div className="absolute inset-0 bg-gradient-to-br from-[#FF6B35]/5 via-[#EC1E79]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
 
               {/* Avatar Initials Badge matching PDF */}
               <div className="w-20 h-20 rounded-full flex items-center justify-center bg-gradient-to-tr from-[#FF6B35] via-[#EC1E79] to-[#5B2A86] text-white text-2xl font-black shadow-lg mb-4 group-hover:scale-105 transition-transform">
@@ -55,12 +55,12 @@ export function FoundersSection() {
               </div>
 
               {/* Social Channels */}
-              <div className="flex items-center gap-3 pt-2 border-t border-[#F4E7D7] dark:border-[#3E2468] w-full justify-center">
+              <div className="flex items-center gap-3 pt-2 border-t border-[#F4E7D7] dark:border-[#3E2468] w-full justify-center relative z-10">
                 <a
                   href={founder.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-xl text-[#5B2A86] dark:text-[#D1C4E9] hover:text-[#EC1E79] hover:bg-black/5 dark:hover:bg-white/5 transition-all"
+                  className="p-2 rounded-xl text-[#5B2A86] dark:text-[#D1C4E9] hover:text-[#EC1E79] hover:bg-black/5 dark:hover:bg-white/5 transition-all cursor-pointer"
                   aria-label={`${founder.name} LinkedIn`}
                 >
                   <Linkedin className="w-5 h-5" />
@@ -69,7 +69,7 @@ export function FoundersSection() {
                   href={founder.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-xl text-[#EC1E79] dark:text-[#FFA07A] hover:bg-black/5 dark:hover:bg-white/5 transition-all"
+                  className="p-2 rounded-xl text-[#EC1E79] dark:text-[#FFA07A] hover:bg-black/5 dark:hover:bg-white/5 transition-all cursor-pointer"
                   aria-label={`${founder.name} Instagram`}
                 >
                   <Instagram className="w-5 h-5" />
@@ -86,7 +86,10 @@ export function FoundersSection() {
               <span className="text-xs font-bold uppercase tracking-widest text-[#FFA07A]">
                 Our Collective Vision
               </span>
-              <h4 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              <h4
+                style={{ color: '#ffffff' }}
+                className="text-2xl sm:text-3xl font-extrabold tracking-tight"
+              >
                 Join Us. Build With Us. Grow With Us.
               </h4>
               <p className="text-sm text-purple-200/90 max-w-xl leading-relaxed">

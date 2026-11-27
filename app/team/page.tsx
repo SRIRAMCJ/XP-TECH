@@ -145,12 +145,12 @@ export default function TeamPage() {
               </div>
 
               {/* Social Channels */}
-              <div className="flex items-center gap-3 pt-4 border-t border-[#F4E7D7] dark:border-[#3E2468] w-full justify-center">
+              <div className="flex items-center gap-3 pt-4 border-t border-[#F4E7D7] dark:border-[#3E2468] w-full justify-center relative z-10">
                 <a
                   href={founder.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl text-[#5B2A86] dark:text-[#D1C4E9] hover:text-[#EC1E79] hover:bg-black/5 dark:hover:bg-white/5 transition-all"
+                  className="p-2.5 rounded-xl text-[#5B2A86] dark:text-[#D1C4E9] hover:text-[#EC1E79] hover:bg-black/5 dark:hover:bg-white/5 transition-all cursor-pointer"
                   aria-label={`${founder.name} LinkedIn`}
                 >
                   <Linkedin className="w-5 h-5" />
@@ -159,7 +159,7 @@ export default function TeamPage() {
                   href={founder.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl text-[#EC1E79] dark:text-[#FFA07A] hover:bg-black/5 dark:hover:bg-white/5 transition-all"
+                  className="p-2.5 rounded-xl text-[#EC1E79] dark:text-[#FFA07A] hover:bg-black/5 dark:hover:bg-white/5 transition-all cursor-pointer"
                   aria-label={`${founder.name} Instagram`}
                 >
                   <Instagram className="w-5 h-5" />
