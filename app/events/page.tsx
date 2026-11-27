@@ -81,13 +81,13 @@ END:VCALENDAR`;
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <Badge variant="gradient" size="md">
-            Events & Meetups
+            Official XP-Tech Calendar
           </Badge>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#2B1A4A] dark:text-[#FAF3E8]">
-            Gather, Learn & <span className="xp-gradient-text">Build Together</span>
+            XP-Tech <span className="xp-gradient-text">Official Events & Meetups</span>
           </h1>
           <p className="text-base sm:text-lg text-[#4A5568] dark:text-[#D1C4E9] leading-relaxed">
-            In-person gatherings starting in Chennai and scaling globally — from casual get-togethers and deep masterclasses to 48-hour hackathons.
+            Curated, hosted, and moderated exclusively by the XP-Tech core team. We do not list third-party promotions; every gathering is an official XP-Tech community initiative.
           </p>
         </div>
 
@@ -178,8 +178,11 @@ END:VCALENDAR`;
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
-                    <div className="absolute top-3 left-3">
-                      <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-bold uppercase tracking-wider border border-white/20">
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                      <span className="px-2.5 py-1 rounded-full bg-gradient-to-r from-[#FF6B35] to-[#EC1E79] text-white text-[10px] font-black uppercase tracking-wider shadow-md flex items-center gap-1">
+                        <Sparkles className="w-3 h-3" /> XP-Tech Official
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider border border-white/20">
                         {event.category}
                       </span>
                     </div>

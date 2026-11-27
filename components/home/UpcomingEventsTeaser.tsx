@@ -34,16 +34,19 @@ export function UpcomingEventsTeaser() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#FF6B35]/15 via-[#EC1E79]/15 to-[#5B2A86]/15 text-[#5B2A86] dark:text-[#FFA07A] text-xs font-bold tracking-wide uppercase mb-3">
-              <Calendar className="w-3.5 h-3.5 text-[#EC1E79]" />
-              Calendar Highlights
+              <Sparkles className="w-3.5 h-3.5 text-[#EC1E79]" />
+              Official Community Gatherings
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2B1A4A] dark:text-[#FAF3E8]">
-              Upcoming <span className="xp-gradient-text">Events & Meetups</span>
+              XP-Tech <span className="xp-gradient-text">Official Events & Meetups</span>
             </h2>
+            <p className="text-xs sm:text-sm text-[#4A5568] dark:text-[#D1C4E9] mt-2 max-w-xl">
+              Curated, hosted, and led exclusively by the XP-Tech core team. Only our official community gatherings are listed here.
+            </p>
           </div>
           <Link href="/events">
             <GradientButton variant="secondary" size="sm">
-              View All Events
+              View All Official Events
               <ArrowRight className="w-4 h-4 ml-1" />
             </GradientButton>
           </Link>
@@ -62,9 +65,12 @@ export function UpcomingEventsTeaser() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
-                  {/* Top Category Badge */}
-                  <div className="absolute top-3 left-3">
-                    <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-bold uppercase tracking-wider border border-white/20">
+                  {/* Top Official & Category Badges */}
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                    <span className="px-2.5 py-1 rounded-full bg-gradient-to-r from-[#FF6B35] to-[#EC1E79] text-white text-[10px] font-black uppercase tracking-wider shadow-md flex items-center gap-1">
+                      <Sparkles className="w-3 h-3" /> XP-Tech Official
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider border border-white/20">
                       {event.category}
                     </span>
                   </div>
